@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+_DKRAILS_SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=./lib/dkrails.sh
+. "${_DKRAILS_SCRIPT_DIR}/../lib/dkrails.sh"
+dkrails_setup
+
+if [ ! -f "${DKRAILS_COMPOSE_FILE}" ]; then
+    printf 'dkrails: error: Compose file not found: "%s"\n' "${DKRAILS_COMPOSE_FILE}" >&2
+    exit 1
+fi
+
+dkrails_resolve_docker_runtime
+dkrails_ensure_image
+dkrails_ensure_volume
+dkrails_ensure_home_dir
+dkrails_docker_compose "$@"

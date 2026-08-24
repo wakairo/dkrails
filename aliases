@@ -1,0 +1,4 @@
+
+# dkrails aliases
+alias dkrails-rrails='dkrails-run bin/rails'
+alias dkrails-crails='dkrails-cmpexe bin/rails'

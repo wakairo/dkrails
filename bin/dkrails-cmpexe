@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -lt 1 ]; then
+    printf 'Usage: %s\n' 'dkrails-cmpexe COMMAND [ARG...]' >&2
+    exit 1
+fi
+
+_DKRAILS_SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+exec "${_DKRAILS_SCRIPT_DIR}/dkrails-compose" exec rails-app /dkrails-entrypoint "$@"

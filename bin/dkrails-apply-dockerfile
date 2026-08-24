@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 0 ]; then
+    printf 'Usage: %s\n' 'dkrails-apply-dockerfile' >&2
+    exit 1
+fi
+
+_DKRAILS_SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=./lib/dkrails.sh
+. "${_DKRAILS_SCRIPT_DIR}/../lib/dkrails.sh"
+dkrails_setup
+
+dkrails_apply_dockerfile

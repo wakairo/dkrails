@@ -1,0 +1,3 @@
+services:
+  rails-app:
+    userns_mode: host

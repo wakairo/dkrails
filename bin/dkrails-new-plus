@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -lt 2 ]; then
+    printf 'Usage: %s\n' 'dkrails-new-plus VERSION APP_PATH [options]' >&2
+    exit 1
+fi
+
+_DKRAILS_SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=./lib/dkrails.sh
+. "${_DKRAILS_SCRIPT_DIR}/../lib/dkrails.sh"
+dkrails_setup
+
+app_path="$2"
+
+dkrails_resolve_docker_runtime
+dkrails_resolve_image_for_new
+dkrails_ensure_volume
+dkrails_docker_run_rails_new "$@"
+
+cd "${app_path}"
+cat <<'EOF' >>.gitignore
+# Ignore DkRails' project-local directory.
+/.dkrails/var/
+/.dkrails/config.local
+EOF

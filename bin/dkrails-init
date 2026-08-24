@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+_DKRAILS_SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=./lib/dkrails.sh
+. "${_DKRAILS_SCRIPT_DIR}/../lib/dkrails.sh"
+dkrails_setup
+
+dkrails_resolve_docker_runtime
+dkrails_resolve_image_for_new
+dkrails_ensure_volume
+dkrails_exec_docker_run_init "$@"

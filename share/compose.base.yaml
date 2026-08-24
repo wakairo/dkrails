@@ -1,0 +1,24 @@
+services:
+
+  rails-app:
+    image: ${_DKRAILS_IMAGE_NAME}
+    user: "${_DKRAILS_CONTAINER_USER}"
+    init: true
+    volumes:
+      - ${PWD}:/x
+      - gem_home:${_DKRAILS_GEM_HOME}
+      - ${_DKRAILS_SCRIPT_DIR}/../share/entrypoint:/dkrails-entrypoint:ro,z
+    working_dir: /x
+    environment:
+      GEM_HOME: ${_DKRAILS_GEM_HOME}
+      HOME: /x/${_DKRAILS_VAR_DIR}/home
+      XDG_CACHE_HOME: /x/${_DKRAILS_VAR_DIR}/cache
+      XDG_CONFIG_HOME: /x/${_DKRAILS_VAR_DIR}/config
+      XDG_DATA_HOME: /x/${_DKRAILS_VAR_DIR}/share
+      XDG_STATE_HOME: /x/${_DKRAILS_VAR_DIR}/state
+    command: ["sleep", "infinity"]
+
+volumes:
+  gem_home:
+    external: true
+    name: ${_DKRAILS_VOLUME_NAME}

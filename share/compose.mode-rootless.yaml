@@ -1,0 +1,4 @@
+services:
+  rails-app:
+    environment:
+      BUNDLE_SILENCE_ROOT_WARNING: "1"

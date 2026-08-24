@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -lt 1 ]; then
+    printf 'Usage: %s\n' 'dkrails-run COMMAND [ARG...]' >&2
+    exit 1
+fi
+
+_DKRAILS_SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=./lib/dkrails.sh
+. "${_DKRAILS_SCRIPT_DIR}/../lib/dkrails.sh"
+dkrails_setup
+
+dkrails_resolve_docker_runtime
+dkrails_ensure_image
+dkrails_ensure_volume
+dkrails_ensure_home_dir
+dkrails_exec_docker_run "$@"

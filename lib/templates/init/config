@@ -1,0 +1,42 @@
+# Ruby version tag for the container image used by dkrails-run and dkrails-compose
+# (if unset: read from .ruby-version; if .ruby-version does not exist, use latest)
+#
+# DKRAILS_RUBY_VERSION="3.4.2"
+
+# Optional suffix appended to DKRAILS_RUBY_VERSION for the Ruby image tag used by dkrails-run and dkrails-compose
+# Must be empty or include its leading separator (e.g., "-bookworm").
+#
+# DKRAILS_RUBY_VERSION_SUFFIX="-bookworm"
+
+# Ruby version tag for the container image used when creating a new Rails app with dkrails-new and dkrails-new-plus
+#
+# DKRAILS_RUBY_VERSION_AT_NEW="3.4.2"
+
+# Space-separated list of port mappings to publish from the Rails container
+#
+# DKRAILS_PORTS="127.0.0.1:3000:3000 127.0.0.1::5000"
+
+# Project name passed to docker compose and used as part of the custom image repository name
+# Use lowercase letters, digits, underscores, and hyphens for Compose compatibility.
+#
+# DKRAILS_PROJECT_NAME="my_app"
+
+# Path to the Dockerfile used to build a custom Rails container image
+#
+# DKRAILS_DOCKERFILE=".dkrails/Dockerfile"
+
+# Directory used as the build context for a custom Rails container image
+# Files referenced by Dockerfile COPY and ADD instructions are resolved from here.
+#
+# DKRAILS_BUILD_CONTEXT=".dkrails/build_context"
+
+# Path to the Compose file used by dkrails-compose
+#
+# DKRAILS_COMPOSE_FILE=".dkrails/compose.yaml"
+
+# Docker image used to initialize shared GEM_HOME volume permissions in non-rootless Docker modes
+# Defaults to "busybox:latest" for a small, security-focused helper. If your environment
+# restricts image pulls (e.g., corporate registry), set this to an allowed image.
+# The image must provide /bin/sh, chmod, and chown.
+#
+# DKRAILS_VOLUME_INIT_IMAGE="ruby:latest"
